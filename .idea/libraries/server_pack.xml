@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="server-pack">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/server-pack.zip!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

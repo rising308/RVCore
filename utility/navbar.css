@@ -1,0 +1,216 @@
+@font-face {
+    font-family: Navbar;
+    src: url("../fonts/Cuprum-Regular.ttf");
+}
+
+#navbar-container {
+    display: flex;
+    /*position: relative;*/
+    width: 50%;
+    /*background-color: #111111;*/
+    background: radial-gradient(rgba(17, 17, 17, 0.45), rgba(0, 0, 0, 0.75));
+    backdrop-filter: blur(24px);
+    font-family: 'Navbar', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    border: 1px solid lightcyan;
+    border-radius: 8px;
+    box-sizing: border-box;
+    margin: auto;
+}
+
+@media (max-width: 1280px) {
+    #navbar-container {
+        width: 95%;
+        margin-inline: auto;
+    }
+}
+
+.navbar {
+    list-style-type: none;
+    margin: 0 0 0 auto;
+    padding: 4px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    box-sizing: border-box;
+    font-size: 0.9rem;
+    flex-wrap: nowrap;
+    flex-direction: row;
+    /*margin-inline: 25%;*/
+}
+
+.navbar a {
+    display: flex;
+    align-self: center;
+    padding: 4px;
+    color: lightcyan;
+    background-image: linear-gradient(to top, var(--navbar-button-color, #333333), black 60%, var(--navbar-button-color, #333333) 66%);
+    text-decoration: none;
+    white-space: nowrap;
+    box-sizing: border-box;
+    border: 1px solid lightcyan;
+    border-radius: 8px;
+}
+
+.navbar a:hover {
+    --navbar-button-color: #773C95;
+    text-shadow: 2px 2px 2px rgba(224, 255, 255, 0.4);
+}
+
+.navbar a.active {
+    --navbar-button-color: #7E0B9E;
+    text-shadow: 2px 2px 2px rgba(224, 255, 255, 0.4);
+}
+
+.navbar img {
+    display: flex;
+}
+
+#info {
+    display: none;
+}
+
+.logo-image {
+    display: flex;
+    align-self: flex-start;
+    margin: 8px 0 8px 0;
+    padding-inline: 8px;
+
+
+    img {
+        width: 112px;
+        height: 24px;
+        image-rendering: high-quality;
+    }
+}
+
+.logo-image.light-mode {
+    display: none;
+}
+
+.logo-image:hover {
+    filter: drop-shadow(2px 2px 2px lightcyan);
+    /*#773C95*/
+}
+
+.navbar #hamburger {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    .navbar #hamburger {
+        display: flex;
+        order: 99;
+
+        img {
+            filter: drop-shadow(2px 2px 2px black);
+        }
+
+        &:hover {
+            img {
+                filter: drop-shadow(2px 2px 2px lightcyan);
+            }
+        }
+    }
+
+    .navbar .reg {
+        max-width: 0;
+        opacity: 0;
+        visibility: hidden;
+        overflow: hidden;
+        transition: max-height 0.8s linear, opacity 0.8s linear;
+    }
+}
+
+.navbar.vertical {
+    display: flex;
+    flex-direction: column;
+
+    #hamburger {
+        width: 30px;
+        margin-left: auto;
+        order: initial;
+
+        img {
+            filter: drop-shadow(2px 2px 2px black);
+        }
+
+        &:hover {
+            img {
+                filter: drop-shadow(2px 2px 2px lightcyan);
+            }
+        }
+    }
+
+    #hamburger.active img {
+        content: url("../media/icon/close.svg");
+    }
+
+    .reg {
+        max-width: 120px;
+        visibility: visible;
+        opacity: 1;
+    }
+
+    a {
+        width: 120px;
+        justify-content: center;
+    }
+
+}
+
+html.light-mode, body.light-mode {
+    .logo-image {
+        display: none;
+    }
+
+    .logo-image.light-mode {
+        display: flex;
+    }
+
+    #navbar-container {
+        border: 1px solid midnightblue;
+        background: radial-gradient(rgba(238, 238, 238, 0.45), rgba(255, 255, 255, 0.1));
+
+        .reg img {
+            filter: brightness(0) saturate(100%) invert(9%) sepia(100%) saturate(3350%) hue-rotate(238deg) brightness(45%) contrast(110%);
+        }
+
+        #hamburger img {
+            filter: brightness(0) saturate(100%) invert(9%) sepia(100%) saturate(3350%) hue-rotate(238deg) brightness(45%) contrast(110%);
+        }
+    }
+
+    .navbar a {
+        border: 1px solid midnightblue;
+        color: midnightblue;
+        background-image: linear-gradient(to top, var(--navbar-button-active-color, white), var(--navbar-button-color, #CCCCCC) 60%, var(--navbar-button-active-color, white) 66%);
+    }
+
+    .navbar a:hover {
+        --navbar-button-color: #92EBFF;
+        --navbar-button-active-color: #CCFEFF;
+        text-shadow: 1px 1px 1px black;
+    }
+
+    .navbar a.active {
+        --navbar-button-color: #00D9FF;
+        --navbar-button-active-color: #8AF0FF;
+        text-shadow: 1px 1px 1px black;
+    }
+
+    #hamburger img {
+        filter: none;
+    }
+
+    #hamburger:hover img {
+        filter: none;
+    }
+}
+
+/*.navbar.vertical {*/
+/*    flex-direction: row;*/
+
+/*    a {*/
+/*        width: auto;*/
+/*    }*/
+/*}*/
