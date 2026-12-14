@@ -15,6 +15,7 @@ function loadNavbar() {
         document.getElementById('navbar-container').innerHTML = html;
 
         themeImgTag = document.getElementById('theme-icon');
+        currentThemeIndicator = document.getElementById("current-theme");
         setThemeIcon();
 
         activeButtonHandler();
@@ -37,6 +38,8 @@ function activeButtonHandler() {
 function verticalNavbar() {
     const hamburger = document.getElementById("hamburger");
     hamburger.classList.toggle("active");
+
+    document.getElementById("navbar-container").classList.toggle("vertical");
 
     const navbar = document.querySelector(".navbar");
     navbar.classList.toggle("vertical");
@@ -80,11 +83,16 @@ function setThemeIcon() {
         switch (getCookieState("theme")) {
             case "light":
                 themeImgTag.src = "../media/icon/light.svg";
+                currentThemeIndicator.innerHTML = "LIGHT";
                 break;
             case "dark":
                 themeImgTag.src = "../media/icon/dark.svg";
+                currentThemeIndicator.innerHTML = "DARK";
                 break;
         }
+    } else {
+        themeImgTag.src = "../media/icon/auto.svg";
+        currentThemeIndicator.innerHTML = "AUTO";
     }
 }
 
@@ -111,20 +119,20 @@ function toggleThemeMode() {
         case "auto":
             clearCookie("theme");
             clearCookie("themeMode");
+            setThemeIcon();
             detectLightMode();
-            themeImgTag.src = "../media/icon/auto.svg";
             break;
         case "light":
             setCookie("theme", "light");
             setCookie("themeMode", "manual");
+            setThemeIcon();
             toggleLightClass();
-            themeImgTag.src = "../media/icon/light.svg";
             break;
         case "dark":
             setCookie("theme", "dark");
             setCookie("themeMode", "manual");
+            setThemeIcon();
             toggleLightClass();
-            themeImgTag.src = "../media/icon/dark.svg";
             break;
     }
 }
@@ -153,3 +161,4 @@ loadNavbar();
 detectLightMode();
 isLightMode.addEventListener('change', detectLightMode);
 let themeImgTag;
+let currentThemeIndicator;

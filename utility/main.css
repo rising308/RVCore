@@ -8,7 +8,6 @@ html, body {
     /*background-color: #2e004f;*/
     /*background-image: linear-gradient(to top, #10001c, black);*/
     background: url("../media/background/bg-dark.jpg") fixed;
-    backdrop-filter: blur(24px);
     background-size: cover;
     margin: 0;
 }
@@ -32,7 +31,7 @@ body {
     border-bottom: 0;
 
     font-family: 'Main', Verdana, Arial, Helvetica, sans-serif;
-    text-shadow: 2px 2px 2px black;
+    text-shadow: 1px 1px black;
     text-align: left;
 }
 
@@ -46,7 +45,9 @@ div.content {
     flex-direction: column;
     gap: 20px;
     /*background-color: #111111;*/
-    background: radial-gradient(rgba(17, 17, 17, 0.45), rgba(0, 0, 0, 0.75));
+    /*background: radial-gradient(rgba(17, 17, 17, 0.45), rgba(0, 0, 0, 0.75));*/
+    /*background-image: url("/media/background/panel_bg.png");*/
+    background-size: cover;
     /*filter: blur(4px);*/
     backdrop-filter: blur(24px);
     color: lightcyan;
@@ -74,10 +75,19 @@ div.content {
 
     p {
         margin-inline: 5%;
+
+
+        &.bg {
+            padding: 24px 8px 24px 8px;
+            background-image: linear-gradient(to right, black, #222222, black);
+            border: 1px solid dimgray;
+            border-radius: 8px;
+            outline: 1px solid lightcyan;
+        }
     }
 }
 
-@media (max-width: 1280px) {
+@media (max-width: 1336px) {
     div.content {
         width: 95%;
     }
@@ -90,7 +100,7 @@ div.content h3 {
     text-align: center;
     border: 1px solid lightcyan;
     /*background-color: #7E0B9E;*/
-    background-image: linear-gradient(to right, rgba(0, 0, 0, 0.6), rgba(127, 11, 159, 0.8), rgba(0, 0, 0, 0.6));
+    background-image: linear-gradient(to right, #000000BB, #7F0B9F77, #000000BB);
     backdrop-filter: blur(8px);
     color: lightcyan;
     font-weight: normal;
@@ -154,7 +164,7 @@ div.sidebar h3 {
     border-block: 1px solid lightcyan;
     border-top: 0;
     /*background-color: #7E0B9E;*/
-    background-image: linear-gradient(to right, black, #7E0B9E, black);
+    background-image: linear-gradient(to right, #000000BB, #7E0B9E77, #000000BB);
     color: lightcyan;
     font-weight: normal;
 }
@@ -192,7 +202,7 @@ footer {
     border-top: 1px solid lightcyan;
     border-radius: 0 0 8px 8px;
     /*background-color: #7E0B9E;*/
-    background-image: linear-gradient(to right, black, #7E0B9E, black);
+    background-image: linear-gradient(to right, #000000BB, #7E0B9E77, #000000BB);
     width: 100%;
 }
 
@@ -235,19 +245,21 @@ img.icon {
     /*}*/
 }
 
-.buttons li a {
+div.content .buttons li a {
     display: flex;
     justify-content: center;
     align-items: center;
     text-align: center;
     text-decoration: none;
     background-image: linear-gradient(to top, #333333, black 60%, #333333 66%);
-    border: 1px solid lightcyan;
+    border: 1px solid dimgray;
+    outline: 1px solid lightcyan;
     width: 300px;
     padding-block: 6px;
     border-radius: 8px;
     min-height: 45px;
     box-sizing: border-box;
+    transition: 0.5s;
 }
 
 .info-list {
@@ -277,7 +289,7 @@ img.icon {
 div.content .buttons li a:hover {
     background-image: linear-gradient(to top, #773C95, black 60%, #773C95 66%);
     color: lightcyan;
-    text-shadow: 2px 2px 2px rgba(224, 255, 255, 0.4);
+    text-shadow: 1px 1px rgba(224, 255, 255, 0.4);
 }
 
 div.content .buttons li:hover img {
@@ -287,14 +299,14 @@ div.content .buttons li:hover img {
 html.light-mode, body.light-mode {
     background: url("../media/background/bg-light.jpg") fixed;
     background-size: cover;
-    text-shadow: 1px 1px 1px white;
+    text-shadow: 1px 1px white;
 
     a:visited {
         color: #2938ad;
     }
 
     div.content {
-        background: radial-gradient(rgba(238, 238, 238, 0.45), rgba(255, 255, 255, 0.45));
+        /*background: radial-gradient(rgba(238, 238, 238, 0.45), rgba(255, 255, 255, 0.45));*/
         color: midnightblue;
         border: 1px solid midnightblue;
 
@@ -311,17 +323,23 @@ html.light-mode, body.light-mode {
         iframe {
             border:1px solid midnightblue;
         }
+
+        p.bg {
+            border: 1px solid white;
+            outline: 1px solid midnightblue;
+            background-image: linear-gradient(to right, #DDDDDD, white, #DDDDDD);
+        }
     }
 
     div.content h3 {
         border: 1px solid midnightblue;
         color: midnightblue;
-        background-image: linear-gradient(to right, white, #00e6ff, white);
+        background-image: linear-gradient(to right, #FFFFFFBB, #00e6ff77, #FFFFFFBB);
     }
 
     footer {
         border-top: 1px solid midnightblue;
-        background-image: linear-gradient(to right, white, #00e6ff, white);
+        background-image: linear-gradient(to right, #FFFFFFBB, #00e6ff77, #FFFFFFBB);
 
         p {
             color: midnightblue;
@@ -329,14 +347,50 @@ html.light-mode, body.light-mode {
     }
 
     div.content .buttons li a {
-        border: 1px solid midnightblue;
+        border: 1px solid white;
+        outline: 1px solid midnightblue;
         background-image: linear-gradient(to top, white, #CCCCCC 60%, white 66%);
+        /*background-image:*/
+        /*        url("../media/controls/button_white_l.png"),*/
+        /*        url("../media/controls/button_white_r.png"),*/
+        /*        url("../media/controls/button_white_c.png");*/
+        /*background-position:*/
+        /*        left center,*/
+        /*        right center,*/
+        /*        center;*/
+        /*background-size:*/
+        /*        auto 100%,*/
+        /*        auto 100%,*/
+        /*        100% 100%;*/
+        /*background-repeat:*/
+        /*        no-repeat,*/
+        /*        no-repeat,*/
+        /*        no-repeat;*/
+        /*image-rendering: pixelated;*/
+        /*border-radius: 4px;*/
     }
 
     div.content .buttons li a:hover {
         color: midnightblue;
         background-image: linear-gradient(to top, #CCFEFF, #92EBFF 60%, #CCFEFF 66%);
-        text-shadow: 1px 1px 1px black;
+        /*background-image:*/
+        /*        url("../media/controls/button_white_hover_l.png"),*/
+        /*        url("../media/controls/button_white_hover_r.png"),*/
+        /*        url("../media/controls/button_white_hover_c.png");*/
+        /*background-position:*/
+        /*        left center,*/
+        /*        right center,*/
+        /*        center;*/
+        /*background-size:*/
+        /*        auto 100%,*/
+        /*        auto 100%,*/
+        /*        100% 100%;*/
+        /*background-repeat:*/
+        /*        no-repeat,*/
+        /*        no-repeat,*/
+        /*        no-repeat;*/
+        /*image-rendering: pixelated;*/
+        /*border-radius: 4px;*/
     }
 
     div.content .buttons img.solid {

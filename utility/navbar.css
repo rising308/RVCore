@@ -8,7 +8,8 @@
     /*position: relative;*/
     width: 50%;
     /*background-color: #111111;*/
-    background: radial-gradient(rgba(17, 17, 17, 0.45), rgba(0, 0, 0, 0.75));
+    /*background: radial-gradient(rgba(17, 17, 17, 0.45), rgba(0, 0, 0, 0.75));*/
+    background-image: linear-gradient(to top, #4e396680, #30233f80 60%, #6b4e8c99 66%);
     backdrop-filter: blur(24px);
     font-family: 'Navbar', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     border: 1px solid lightcyan;
@@ -17,7 +18,7 @@
     margin: auto;
 }
 
-@media (max-width: 1280px) {
+@media (max-width: 1336px) {
     #navbar-container {
         width: 95%;
         margin-inline: auto;
@@ -32,33 +33,85 @@
     justify-content: flex-end;
     gap: 8px;
     box-sizing: border-box;
-    font-size: 0.9rem;
     flex-wrap: nowrap;
     flex-direction: row;
     /*margin-inline: 25%;*/
 }
 
-.navbar a {
+.navbar .reg,
+.navbar #hamburger {
     display: flex;
     align-self: center;
-    padding: 4px;
+    justify-content: center;
+    padding: 6px;
     color: lightcyan;
-    background-image: linear-gradient(to top, var(--navbar-button-color, #333333), black 60%, var(--navbar-button-color, #333333) 66%);
+    /*background-image: linear-gradient(to top, var(--navbar-button-color, #333333), black 60%, var(--navbar-button-color, #333333) 66%);*/
     text-decoration: none;
     white-space: nowrap;
     box-sizing: border-box;
-    border: 1px solid lightcyan;
+    border: 1px solid transparent;
+    outline: 1px solid transparent;
     border-radius: 8px;
+    transition: 0.3s;
 }
 
-.navbar a:hover {
-    --navbar-button-color: #773C95;
-    text-shadow: 2px 2px 2px rgba(224, 255, 255, 0.4);
+#navbar-container .reg{
+    /*display: flex;*/
+    /*align-self: center;*/
+    /*justify-content: center;*/
+    padding: 4px;
+    color: lightcyan;
+    /*background-image: linear-gradient(to top, var(--navbar-button-color, #333333), black 60%, var(--navbar-button-color, #333333) 66%);*/
+    /*text-decoration: none;*/
+    /*white-space: nowrap;*/
+    /*box-sizing: border-box;*/
+    border: 1px solid transparent;
+    outline: 1px solid transparent;
+    border-radius: 8px;
+    transition: 0.3s;
 }
 
-.navbar a.active {
+.navbar .reg:hover,
+#navbar-container .reg:hover,
+.navbar #hamburger:hover {
+    /*--navbar-button-color: #773C95;*/
+    text-shadow: 1px 1px rgba(224, 255, 255, 0.4);
+    background-image: linear-gradient(to top, var(--navbar-button-color, #333333), black 60%, var(--navbar-button-color, #333333) 66%);
+    border: 1px solid dimgray;
+    outline: 1px solid lightcyan;
+}
+
+.navbar .reg.active,
+#navbar-container .reg.active,
+.navbar #hamburger.active {
     --navbar-button-color: #7E0B9E;
     text-shadow: 2px 2px 2px rgba(224, 255, 255, 0.4);
+    background-image: linear-gradient(to top, var(--navbar-button-color, #333333), black 60%, var(--navbar-button-color, #333333) 66%);
+    border: 1px solid dimgray;
+    outline: 1px solid lightcyan;
+}
+
+.navbar #theme-button {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    /*margin: auto;*/
+
+    img#theme-icon {
+        border-right: 1px solid lightcyan;
+        width: 20px;
+        padding-right: 6px;
+        box-sizing: border-box;
+    }
+}
+
+.navbar #current-theme {
+    margin-left: 6px;
+    /*align-self: center;*/
+    /*padding-left: 2px;*/
+    box-sizing: border-box;
+    /*width: 2rem;*/
+    /*justify-self: center;*/
 }
 
 .navbar img {
@@ -71,24 +124,25 @@
 
 .logo-image {
     display: flex;
-    align-self: flex-start;
-    margin: 8px 0 8px 0;
-    padding-inline: 8px;
+    margin: auto 0 auto 4px;
 
 
     img {
         width: 112px;
         height: 24px;
         image-rendering: high-quality;
+        filter: drop-shadow(1px 1px black);
     }
 }
 
-.logo-image.light-mode {
-    display: none;
+#navbar-container.vertical {
+    .logo-image {
+        align-self: flex-start;
+        margin: 10px 0 auto 0;
+    }
 }
 
-.logo-image:hover {
-    filter: drop-shadow(2px 2px 2px lightcyan);
+a.logo-image:hover {
     /*#773C95*/
 }
 
@@ -96,18 +150,20 @@
     display: none;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 620px) {
     .navbar #hamburger {
         display: flex;
+        width: 2rem;
+        margin: auto 0 auto auto;
         order: 99;
 
         img {
-            filter: drop-shadow(2px 2px 2px black);
+            filter: drop-shadow(1px 1px black);
         }
 
         &:hover {
             img {
-                filter: drop-shadow(2px 2px 2px lightcyan);
+                filter: drop-shadow(1px 1px black);
             }
         }
     }
@@ -124,20 +180,19 @@
 .navbar.vertical {
     display: flex;
     flex-direction: column;
+    order: 99;
+
 
     #hamburger {
-        width: 30px;
-        margin-left: auto;
+        margin: auto 0 auto auto;
         order: initial;
 
         img {
-            filter: drop-shadow(2px 2px 2px black);
+            filter: drop-shadow(1px 1px black);
         }
 
         &:hover {
-            img {
-                filter: drop-shadow(2px 2px 2px lightcyan);
-            }
+            transition: none;
         }
     }
 
@@ -146,56 +201,64 @@
     }
 
     .reg {
-        max-width: 120px;
+        max-width: initial;
         visibility: visible;
         opacity: 1;
+
+        &:hover {
+            transition: 0.3s;
+        }
     }
 
-    a {
-        width: 120px;
-        justify-content: center;
-    }
 
 }
 
 html.light-mode, body.light-mode {
-    .logo-image {
-        display: none;
-    }
-
-    .logo-image.light-mode {
-        display: flex;
-    }
 
     #navbar-container {
         border: 1px solid midnightblue;
-        background: radial-gradient(rgba(238, 238, 238, 0.45), rgba(255, 255, 255, 0.1));
+        /*background: radial-gradient(rgba(238, 238, 238, 0.45), rgba(255, 255, 255, 0.1));*/
+        background-image: linear-gradient(to top, #a0d4e580, #85b0bf80 60%, #b2ebff99 66%);
 
-        .reg img {
+        .navbar .reg img {
             filter: brightness(0) saturate(100%) invert(9%) sepia(100%) saturate(3350%) hue-rotate(238deg) brightness(45%) contrast(110%);
         }
 
         #hamburger img {
-            filter: brightness(0) saturate(100%) invert(9%) sepia(100%) saturate(3350%) hue-rotate(238deg) brightness(45%) contrast(110%);
+            filter: brightness(0) saturate(100%) invert(9%) sepia(100%) saturate(3350%) hue-rotate(238deg) brightness(45%) contrast(110%) drop-shadow(1px 1px white);
         }
     }
 
-    .navbar a {
-        border: 1px solid midnightblue;
-        color: midnightblue;
-        background-image: linear-gradient(to top, var(--navbar-button-active-color, white), var(--navbar-button-color, #CCCCCC) 60%, var(--navbar-button-active-color, white) 66%);
-    }
-
-    .navbar a:hover {
+    #navbar-container .reg.active,
+    #navbar-container #hamburger.active {
+        text-shadow: 1px 1px white;
+        border: 1px solid white;
+        outline: 1px solid midnightblue;
         --navbar-button-color: #92EBFF;
         --navbar-button-active-color: #CCFEFF;
-        text-shadow: 1px 1px 1px black;
+        background-image: linear-gradient(to top, var(--navbar-button-active-color, #bfecfa), var(--navbar-button-color, #a7cedc) 60%, var(--navbar-button-active-color, white) 66%);
     }
 
-    .navbar a.active {
-        --navbar-button-color: #00D9FF;
-        --navbar-button-active-color: #8AF0FF;
-        text-shadow: 1px 1px 1px black;
+    #navbar-container .reg {
+        border: 1px solid transparent;
+        color: midnightblue;
+        /*background-image: linear-gradient(to top, var(--navbar-button-active-color, white), var(--navbar-button-color, #CCCCCC) 60%, var(--navbar-button-active-color, white) 66%);*/
+    }
+
+    #navbar-container .reg:hover,
+    #navbar-container #hamburger:hover {
+        text-shadow: 1px 1px white;
+        border: 1px solid white;
+        outline: 1px solid midnightblue;
+        background-image: linear-gradient(to top, var(--navbar-button-active-color, #bfecfa), var(--navbar-button-color, #a7cedc) 60%, var(--navbar-button-active-color, white) 66%);
+    }
+
+    a.reg.active {
+        --navbar-button-color: #92EBFF;
+        --navbar-button-active-color: #CCFEFF;
+        border: 1px solid white;
+        outline: 1px solid midnightblue;
+        background-image: linear-gradient(to top, var(--navbar-button-active-color, #bfecfa), var(--navbar-button-color, #CCCCCC) 60%, var(--navbar-button-active-color, white) 66%);
     }
 
     #hamburger img {
@@ -205,7 +268,12 @@ html.light-mode, body.light-mode {
     #hamburger:hover img {
         filter: none;
     }
+
+    .logo-image img {
+        filter: drop-shadow(1px 1px lightcyan);
+    }
 }
+
 
 /*.navbar.vertical {*/
 /*    flex-direction: row;*/
